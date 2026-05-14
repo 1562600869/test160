@@ -1,0 +1,360 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+header {
+    text-align: center;
+    color: white;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+}
+
+.card.full-width {
+    grid-column: 1 / -1;
+}
+
+.card h2 {
+    color: #2d3748;
+    margin-bottom: 20px;
+    font-size: 1.4rem;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 10px;
+}
+
+.card h3 {
+    color: #2d3748;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.card h4 {
+    color: #4a5568;
+    margin: 15px 0 10px 0;
+    font-size: 1rem;
+}
+
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.form-group label {
+    color: #4a5568;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group select {
+    padding: 10px 12px;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.2s;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+.form-group input[type="range"] {
+    width: 100%;
+    cursor: pointer;
+}
+
+.btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+}
+
+.btn-success {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+}
+
+.btn-warning {
+    background: linear-gradient(135deg, #ed8936 0%, #dd6b20 100%);
+    color: white;
+}
+
+.accounts-list {
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.account-item {
+    background: #f7fafc;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 4px solid #667eea;
+}
+
+.account-item .account-id {
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.account-item .account-balance {
+    color: #48bb78;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.account-item .account-version {
+    color: #718096;
+    font-size: 0.85rem;
+}
+
+.empty {
+    color: #a0aec0;
+    text-align: center;
+    padding: 20px;
+    font-style: italic;
+}
+
+.account-detail {
+    background: #f7fafc;
+    border-radius: 8px;
+    padding: 20px;
+    margin-top: 15px;
+}
+
+.detail-header {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.detail-header p {
+    margin: 8px 0;
+    color: #4a5568;
+}
+
+.detail-header span {
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.snapshot-section {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.snapshot-result {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f0fff4;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.snapshot-result strong {
+    color: #38a169;
+    font-size: 1.2rem;
+}
+
+.history-section {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.events-list {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.event-item {
+    padding: 12px;
+    border-left: 4px solid;
+    margin-bottom: 10px;
+    background: #f7fafc;
+    border-radius: 0 6px 6px 0;
+}
+
+.event-item.AccountCreated {
+    border-color: #667eea;
+    background: #ebf4ff;
+}
+
+.event-item.MoneyDeposited {
+    border-color: #48bb78;
+    background: #f0fff4;
+}
+
+.event-item.MoneyWithdrawn {
+    border-color: #f56565;
+    background: #fff5f5;
+}
+
+.event-item.MoneyTransferred {
+    border-color: #ed8936;
+    background: #fffaf0;
+}
+
+.event-type {
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.event-data {
+    color: #4a5568;
+    font-size: 0.9rem;
+    margin: 5px 0;
+}
+
+.event-meta {
+    color: #718096;
+    font-size: 0.8rem;
+}
+
+.architecture-info {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.arch-section {
+    background: #f7fafc;
+    padding: 15px;
+    border-radius: 8px;
+}
+
+.arch-section h4 {
+    color: #2d3748;
+    margin-top: 0;
+}
+
+.arch-section ul {
+    margin-left: 20px;
+    color: #4a5568;
+    line-height: 1.6;
+}
+
+.arch-section li {
+    margin: 8px 0;
+}
+
+.arch-section code {
+    background: #e2e8f0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+}
+
+.toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: #2d3748;
+    color: white;
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    opacity: 0;
+    transition: all 0.3s;
+    z-index: 1000;
+}
+
+.toast.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+.toast.success {
+    background: #48bb78;
+}
+
+.toast.error {
+    background: #f56565;
+}
+
+.toast.warning {
+    background: #ed8936;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .architecture-info {
+        grid-template-columns: 1fr;
+    }
+}

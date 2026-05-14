@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>事件溯源 & CQRS 银行账户系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏦 事件溯源 & CQRS 银行账户演示系统</h1>
+            <p class="subtitle">所有状态变更通过事件记录，当前状态通过重放事件计算</p>
+        </header>
+
+        <div class="grid">
+            <div class="card">
+                <h2>📋 账户列表</h2>
+                <div id="accounts-list" class="accounts-list">
+                    <p class="empty">暂无账户</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>➕ 创建账户</h2>
+                <form id="create-form" class="form">
+                    <div class="form-group">
+                        <label>账户ID:</label>
+                        <input type="text" id="new-account-id" placeholder="例如: A001" required>
+                    </div>
+                    <div class="form-group">
+                        <label>初始余额:</label>
+                        <input type="number" id="initial-balance" placeholder="0" min="0" step="0.01">
+                    </div>
+                    <button type="submit" class="btn btn-primary">创建账户</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>💰 存款 / 取款</h2>
+                <form id="deposit-withdraw-form" class="form">
+                    <div class="form-group">
+                        <label>账户ID:</label>
+                        <select id="account-select" required>
+                            <option value="">选择账户</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>操作类型:</label>
+                        <select id="operation-type" required>
+                            <option value="deposit">存款</option>
+                            <option value="withdraw">取款</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>金额:</label>
+                        <input type="number" id="amount" placeholder="0.00" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>期望版本号 (乐观锁):</label>
+                        <input type="number" id="expected-version" placeholder="0" min="0" required>
+                    </div>
+                    <button type="submit" class="btn btn-success">执行操作</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>🔄 转账</h2>
+                <form id="transfer-form" class="form">
+                    <div class="form-group">
+                        <label>转出账户:</label>
+                        <select id="from-account" required>
+                            <option value="">选择账户</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>转入账户:</label>
+                        <select id="to-account" required>
+                            <option value="">选择账户</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>金额:</label>
+                        <input type="number" id="transfer-amount" placeholder="0.00" min="0.01" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>转出账户期望版本:</label>
+                        <input type="number" id="from-expected-version" placeholder="0" min="0" required>
+                    </div>
+                    <button type="submit" class="btn btn-warning">执行转账</button>
+                </form>
+            </div>
+
+            <div class="card full-width">
+                <h2>📜 账户详情与事件历史</h2>
+                <div class="form-group">
+                    <label>选择账户查看详情:</label>
+                    <select id="detail-account-select">
+                        <option value="">选择账户</option>
+                    </select>
+                </div>
+                <div id="account-detail" class="account-detail" style="display: none;">
+                    <div class="detail-header">
+                        <h3>账户信息</h3>
+                        <p><strong>账户ID:</strong> <span id="detail-account-id"></span></p>
+                        <p><strong>当前余额:</strong> <span id="detail-balance"></span></p>
+                        <p><strong>当前版本:</strong> <span id="detail-version"></span></p>
+                    </div>
+                    <div class="snapshot-section">
+                        <h4>⏮️ 历史快照回放</h4>
+                        <div class="form-group">
+                            <label>回放至版本号:</label>
+                            <input type="range" id="snapshot-version" min="0" max="0" value="0">
+                            <span id="snapshot-version-display">0</span>
+                        </div>
+                        <div class="snapshot-result">
+                            <p>快照余额: <strong id="snapshot-balance">0.00</strong></p>
+                        </div>
+                    </div>
+                    <div class="history-section">
+                        <h4>事件历史</h4>
+                        <div id="events-history" class="events-list"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card full-width">
+                <h2>📊 系统架构说明</h2>
+                <div class="architecture-info">
+                    <div class="arch-section">
+                        <h4>🎯 事件溯源 (Event Sourcing)</h4>
+                        <ul>
+                            <li>所有状态变更以事件形式追加到 <code>events</code> 表</li>
+                            <li>不直接更新账户余额，当前状态通过重放事件计算</li>
+                            <li>支持事件类型: AccountCreated、MoneyDeposited、MoneyWithdrawn、MoneyTransferred</li>
+                        </ul>
+                    </div>
+                    <div class="arch-section">
+                        <h4>⚡ CQRS 架构</h4>
+                        <ul>
+                            <li><strong>命令端 (Command):</strong> 验证命令合法性，生成并追加事件</li>
+                            <li><strong>查询端 (Query):</strong> 读取事件日志重放得到当前状态</li>
+                            <li>读模型 <code>accounts_view</code> 表通过事件订阅异步更新</li>
+                        </ul>
+                    </div>
+                    <div class="arch-section">
+                        <h4>🔒 乐观并发控制</h4>
+                        <ul>
+                            <li>每个命令包含期望的当前版本号</li>
+                            <li>版本冲突时返回 409 错误</li>
+                            <li>防止并发操作导致的数据不一致</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
